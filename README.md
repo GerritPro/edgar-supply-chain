@@ -1,0 +1,138 @@
+# edgar-supply-chain
+
+**Who depends on whom, from the companies' own annual reports.** Every major customer that 3,049 US-listed companies disclose in their latest 10-K, 20-F or 40-F, with its share of revenue and a link to the filing it came from. One CSV, plus the extractor that builds it from SEC EDGAR.
+
+![US-listed companies whose largest named customer buys the biggest share of what they sell](docs/top-dependencies.svg)
+
+US accounting rules make a company disclose any customer behind 10% or more of its revenue (ASC 280-10-50-42). The numbers are public, but they sit in XBRL tags with made-up member names, in tables that mix customers with customer types, and in sentences in the middle of a 200-page report. This repository reads all three and turns them into one row per disclosure.
+
+## What the October 2026 snapshot shows
+
+- **300 companies** get a quarter or more of their revenue from a single customer. **108** get half or more, and **45** get three quarters or more. In 54 of those 108 cases the filing does not say who the customer is.
+- **The U.S. government** is a major customer of 59 listed companies, from Lockheed Martin (71%) to SAIC (98%) and CACI (96%).
+- **Walmart** is a major customer of 41 listed companies: 26% of Clorox, 22% of Campbell's, 29% of Conagra, 85% of Symbotic.
+- **Apple** is 91% of Cirrus Logic's revenue, 62% of Duolingo's (App Store payments count as Apple), 52% of Life360's and 30% of Amkor's.
+- **NVIDIA** has two direct customers at 22% and 14% of revenue and names neither. Broadcom has one at 32%, Super Micro one at 28%.
+- **Intel** sells 19% of its revenue to Dell, 12% to Lenovo and 12% to HP. **Hershey** sells 27% through McLane.
+
+![How many US-listed companies name each buyer as a major customer](docs/biggest-customers.svg)
+
+## The data
+
+All files are in [`data/`](data), built on 20 October 2026 from the latest annual report of every US-listed company above roughly $300 million in market value (fiscal years 2025 and 2026 for almost all of them).
+
+| File | Rows | What it holds |
+| --- | ---: | --- |
+| [`customers.csv`](data/customers.csv) | 1,767 | One row per disclosed customer, customer group or supplier, with share, evidence and filing link |
+| [`edges.csv`](data/edges.csv) | 322 | The listed-to-listed graph: supplier ticker, customer ticker, share |
+| [`reports.csv`](data/reports.csv) | 3,049 | Every annual report that was read, including the 2,138 that disclose no concentration |
+| [`customers.json`](data/customers.json) | 1,767 | Same rows as the CSV, as JSON |
+
+Columns of `customers.csv`:
+
+| Column | Meaning |
+| --- | --- |
+| `reporter`, `reporter_cik`, `reporter_name` | The company whose annual report discloses the concentration |
+| `counterparty`, `counterparty_ticker` | Who the customer (or supplier) is; the ticker when it is a US-listed company |
+| `as_filed` | The name exactly as the filing spells it ("Apple, Inc.", "Customer A") |
+| `kind` | `listed` (a company with a US ticker), `named` (named, not US-listed), `government`, `unnamed` (one customer the filing does not name), `group` (a sum such as "ten largest customers") |
+| `side`, `basis` | `customer` with basis `revenue`, or `supplier` with basis `purchases` |
+| `share` | Share of the reporter's revenue (or purchases), 0.91 = 91% |
+| `source`, `evidence` | `xbrl` with the tagged member, or `text` with the sentence the number was read from |
+| `form`, `fiscal_year`, `period_end`, `filed`, `accession`, `filing_url` | The annual report itself, linked on sec.gov |
+
+Load it straight from GitHub:
+
+```python
+import pandas as pd
+
+url = "https://raw.githubusercontent.com/GerritPro/edgar-supply-chain/main/data/customers.csv"
+df = pd.read_csv(url, dtype={"reporter_cik": str})
+
+# Who sells to Walmart, largest share first
+df[(df.counterparty_ticker == "WMT") & (df.side == "customer")].sort_values("share", ascending=False)
+
+# Companies that depend on one customer for half their revenue or more
+df[(df.kind != "group") & (df.side == "customer") & (df.share >= 0.5)]
+```
+
+## Run it yourself
+
+The extractor needs Python 3.10+ and nothing but `requests`. The SEC asks every automated client to identify itself, so set a User-Agent with your contact address first.
+
+```bash
+pip install git+https://github.com/GerritPro/edgar-supply-chain
+export SEC_USER_AGENT="Jane Doe jane@example.com"
+
+edgar-supply-chain show CRUS NVDA LMT
+```
+
+```
+Cirrus Logic, Inc. (CRUS)  10-K fiscal 2026  https://www.sec.gov/Archives/edgar/data/772406/000077240626000018/crus-20260328.htm
+     96% of revenue    Ten largest customers                         [group, xbrl]
+     91% of revenue    Apple Inc. (AAPL)                             [ticker, xbrl]
+
+Nvidia Corp (NVDA)  10-K fiscal 2026  https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+     22% of revenue    One direct customer                           [unnamed, text]
+     14% of revenue    Another direct customer                       [unnamed, text]
+
+Lockheed Martin Corp (LMT)  10-K fiscal 2025  https://www.sec.gov/Archives/edgar/data/936468/000162828026004195/lmt-20251231.htm
+   71.2% of revenue    U.S. government                               [government, xbrl]
+```
+
+To build the files for your own list of companies, or for every company in the SEC's ticker list:
+
+```bash
+edgar-supply-chain build --file tickers.txt --out out/
+edgar-supply-chain build --all --out out/      # about 10,000 companies, several hours at the SEC's rate limit
+```
+
+Per company that is five requests: the submissions list, the filing index, the XBRL instance (1 to 10 MB), the label linkbase and the first 6 MB of the report. Everything is cached in `.cache/`, so a second run only fetches companies that filed a new annual report. From Python:
+
+```python
+from edgar_supply_chain import Session, company
+
+s = Session(cache_dir=".cache")
+company(s, "SYM")["rows"]
+# [{'kind': 'ticker', 'label': 'Walmart Inc.', 'ticker': 'WMT', 'pct': 0.85, 'basis': 'revenue',
+#   'source': 'text', 'side': 'customer',
+#   'evidence': 'Walmart, our largest customer, accounted for approximately 85%'}]
+```
+
+## How it works
+
+Three sources inside one annual report, in this order of trust:
+
+1. **Tagged percentages.** `ConcentrationRiskPercentage1` on `srt:MajorCustomersAxis` with a revenue benchmark (Clorox: Walmart 26%). Receivable concentration is left out on purpose, because a share of year-end receivables is not a share of the business. Supplier concentration (purchases benchmark) is kept as its own basis.
+2. **Tagged amounts.** Revenue on `srt:MajorCustomersAxis` divided by total revenue in the same context (Lockheed: U.S. government 53.4 of 75.0 billion). Most of these tables split by customer type (commercial, international), so only a government, a listed company or a named counterparty survives.
+3. **The report's sentences.** Many filers write the number without tagging it ("sales to one direct customer represented 22% of total revenue"). Only the latest fiscal year's figure counts when a sentence lists three years.
+
+Member names come from the filing's label linkbase ("Company A" for Skyworks, "Apple, Inc." for Cirrus Logic). Named counterparties are matched to tickers through the SEC's company list, with an alias table for the cases a name alone gets wrong. Free text only links to one of the 4,000 largest listed companies, so a utility's own bond ticker does not turn into its customer. A short override table fixes the residual one-offs no rule can see, each with its reason in [`parse.py`](src/edgar_supply_chain/parse.py).
+
+The parser has been run against every annual report in the snapshot and audited by hand: 327 ticker links were checked, and the rules for segments, prior years, subtotals and subsidiaries came out of that audit.
+
+## Read it with care
+
+- **As filed means as filed.** A "customer" can be a distributor (McKesson, Cencora and Cardinal Health for drug makers), a platform that collects payments (Apple and Google for app makers) or a payer (Medicare). The data keeps the company's own word for it.
+- **No row does not mean no concentration.** Below 10% nothing has to be disclosed, and some companies stay vague above it.
+- **Unnamed customers are real.** "One customer, 32%" is the finding, even when the filing will not say who.
+- **Fiscal years differ.** Each row carries its own fiscal year and period end.
+
+## Browse it
+
+The same data, linked both ways and refreshed every night, is on [Ryufin](https://ryufin.com/supply-chain): each company's customers on its page (for example [Cirrus Logic](https://ryufin.com/stock/CRUS/business)) and each big buyer's suppliers ([Apple](https://ryufin.com/suppliers/AAPL), [Walmart](https://ryufin.com/suppliers/WMT)). AI assistants can query it through Ryufin's free MCP server at `https://ryufin.com/mcp` ([setup](https://ryufin.com/developers)).
+
+## Tests
+
+```bash
+pip install -e ".[test]"
+pytest
+```
+
+The tests are offline: real sentences from annual reports and a minimal XBRL instance.
+
+## License and citation
+
+Code: [MIT](LICENSE). Data: [CC BY 4.0](DATA_LICENSE.md), built from public SEC EDGAR filings.
+
+If you use the data, please cite it as: *Ryufin, edgar-supply-chain: major customers of US public companies from SEC filings (2026), https://github.com/GerritPro/edgar-supply-chain*.

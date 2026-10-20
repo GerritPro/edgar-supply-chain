@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "edgar-supply-chain"
+version = "1.0.0"
+description = "Major customers and their share of revenue for US public companies, extracted from SEC 10-K filings (XBRL and text)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Ryufin" }]
+keywords = ["sec", "edgar", "10-k", "xbrl", "supply-chain", "customer-concentration", "finance", "dataset"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Intended Audience :: Financial and Insurance Industry",
+  "Intended Audience :: Science/Research",
+  "Topic :: Office/Business :: Financial :: Investment",
+]
+dependencies = ["requests>=2.28"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://ryufin.com/supply-chain"
+Source = "https://github.com/GerritPro/edgar-supply-chain"
+
+[project.scripts]
+edgar-supply-chain = "edgar_supply_chain.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/edgar_supply_chain"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
