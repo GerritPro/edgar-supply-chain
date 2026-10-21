@@ -5,62 +5,62 @@
 <text x="318" y="111" font-size="14" fill="#111827" text-anchor="end">U.S. government</text>
 <rect x="330" y="99" width="440" height="16" rx="3" fill="#e5e7eb"/>
 <rect x="330" y="99" width="440.0" height="16" rx="3" fill="#0f766e"/>
-<text x="780" y="111" font-size="14" font-weight="600" fill="#111827">59 companies</text>
+<text x="780" y="111" font-size="14" font-weight="600" fill="#111827">54 companies</text>
 <text x="338" y="111" font-size="12" fill="#ffffff"></text>
 <text x="318" y="141" font-size="14" fill="#111827" text-anchor="end">Walmart (WMT)</text>
 <rect x="330" y="129" width="440" height="16" rx="3" fill="#e5e7eb"/>
-<rect x="330" y="129" width="305.8" height="16" rx="3" fill="#0f766e"/>
-<text x="780" y="141" font-size="14" font-weight="600" fill="#111827">41 companies</text>
+<rect x="330" y="129" width="309.6" height="16" rx="3" fill="#0f766e"/>
+<text x="780" y="141" font-size="14" font-weight="600" fill="#111827">38 companies</text>
 <text x="338" y="141" font-size="12" fill="#ffffff"></text>
 <text x="318" y="171" font-size="14" fill="#111827" text-anchor="end">Medicare</text>
 <rect x="330" y="159" width="440" height="16" rx="3" fill="#e5e7eb"/>
-<rect x="330" y="159" width="104.4" height="16" rx="3" fill="#0f766e"/>
-<text x="780" y="171" font-size="14" font-weight="600" fill="#111827">14 companies</text>
+<rect x="330" y="159" width="89.6" height="16" rx="3" fill="#0f766e"/>
+<text x="780" y="171" font-size="14" font-weight="600" fill="#111827">11 companies</text>
 <text x="338" y="171" font-size="12" fill="#ffffff"></text>
-<text x="318" y="201" font-size="14" fill="#111827" text-anchor="end">Amazon (AMZN)</text>
+<text x="318" y="201" font-size="14" fill="#111827" text-anchor="end">McKesson (MCK)</text>
 <rect x="330" y="189" width="440" height="16" rx="3" fill="#e5e7eb"/>
-<rect x="330" y="189" width="96.9" height="16" rx="3" fill="#0f766e"/>
-<text x="780" y="201" font-size="14" font-weight="600" fill="#111827">13 companies</text>
+<rect x="330" y="189" width="81.5" height="16" rx="3" fill="#0f766e"/>
+<text x="780" y="201" font-size="14" font-weight="600" fill="#111827">10 companies</text>
 <text x="338" y="201" font-size="12" fill="#ffffff"></text>
-<text x="318" y="231" font-size="14" fill="#111827" text-anchor="end">McKesson (MCK)</text>
+<text x="318" y="231" font-size="14" fill="#111827" text-anchor="end">Amazon (AMZN)</text>
 <rect x="330" y="219" width="440" height="16" rx="3" fill="#e5e7eb"/>
-<rect x="330" y="219" width="89.5" height="16" rx="3" fill="#0f766e"/>
-<text x="780" y="231" font-size="14" font-weight="600" fill="#111827">12 companies</text>
+<rect x="330" y="219" width="81.5" height="16" rx="3" fill="#0f766e"/>
+<text x="780" y="231" font-size="14" font-weight="600" fill="#111827">10 companies</text>
 <text x="338" y="231" font-size="12" fill="#ffffff"></text>
 <text x="318" y="261" font-size="14" fill="#111827" text-anchor="end">Cencora (COR)</text>
 <rect x="330" y="249" width="440" height="16" rx="3" fill="#e5e7eb"/>
-<rect x="330" y="249" width="82.0" height="16" rx="3" fill="#0f766e"/>
-<text x="780" y="261" font-size="14" font-weight="600" fill="#111827">11 companies</text>
+<rect x="330" y="249" width="73.3" height="16" rx="3" fill="#0f766e"/>
+<text x="780" y="261" font-size="14" font-weight="600" fill="#111827">9 companies</text>
 <text x="338" y="261" font-size="12" fill="#ffffff"></text>
-<text x="318" y="291" font-size="14" fill="#111827" text-anchor="end">Cardinal Health (CAH)</text>
+<text x="318" y="291" font-size="14" fill="#111827" text-anchor="end">The Home Depot (HD)</text>
 <rect x="330" y="279" width="440" height="16" rx="3" fill="#e5e7eb"/>
-<rect x="330" y="279" width="67.1" height="16" rx="3" fill="#0f766e"/>
-<text x="780" y="291" font-size="14" font-weight="600" fill="#111827">9 companies</text>
+<rect x="330" y="279" width="65.2" height="16" rx="3" fill="#0f766e"/>
+<text x="780" y="291" font-size="14" font-weight="600" fill="#111827">8 companies</text>
 <text x="338" y="291" font-size="12" fill="#ffffff"></text>
-<text x="318" y="321" font-size="14" fill="#111827" text-anchor="end">The Home Depot (HD)</text>
+<text x="318" y="321" font-size="14" fill="#111827" text-anchor="end">Ford Motor (F)</text>
 <rect x="330" y="309" width="440" height="16" rx="3" fill="#e5e7eb"/>
-<rect x="330" y="309" width="67.1" height="16" rx="3" fill="#0f766e"/>
-<text x="780" y="321" font-size="14" font-weight="600" fill="#111827">9 companies</text>
+<rect x="330" y="309" width="57.0" height="16" rx="3" fill="#0f766e"/>
+<text x="780" y="321" font-size="14" font-weight="600" fill="#111827">7 companies</text>
 <text x="338" y="321" font-size="12" fill="#ffffff"></text>
-<text x="318" y="351" font-size="14" fill="#111827" text-anchor="end">Ford Motor (F)</text>
+<text x="318" y="351" font-size="14" fill="#111827" text-anchor="end">Cardinal Health (CAH)</text>
 <rect x="330" y="339" width="440" height="16" rx="3" fill="#e5e7eb"/>
-<rect x="330" y="339" width="59.7" height="16" rx="3" fill="#0f766e"/>
-<text x="780" y="351" font-size="14" font-weight="600" fill="#111827">8 companies</text>
+<rect x="330" y="339" width="57.0" height="16" rx="3" fill="#0f766e"/>
+<text x="780" y="351" font-size="14" font-weight="600" fill="#111827">7 companies</text>
 <text x="338" y="351" font-size="12" fill="#ffffff"></text>
 <text x="318" y="381" font-size="14" fill="#111827" text-anchor="end">Shell (SHEL)</text>
 <rect x="330" y="369" width="440" height="16" rx="3" fill="#e5e7eb"/>
-<rect x="330" y="369" width="52.2" height="16" rx="3" fill="#0f766e"/>
+<rect x="330" y="369" width="57.0" height="16" rx="3" fill="#0f766e"/>
 <text x="780" y="381" font-size="14" font-weight="600" fill="#111827">7 companies</text>
 <text x="338" y="381" font-size="12" fill="#ffffff"></text>
-<text x="318" y="411" font-size="14" fill="#111827" text-anchor="end">Apple (AAPL)</text>
+<text x="318" y="411" font-size="14" fill="#111827" text-anchor="end">General Motors (GM)</text>
 <rect x="330" y="399" width="440" height="16" rx="3" fill="#e5e7eb"/>
-<rect x="330" y="399" width="44.7" height="16" rx="3" fill="#0f766e"/>
+<rect x="330" y="399" width="48.9" height="16" rx="3" fill="#0f766e"/>
 <text x="780" y="411" font-size="14" font-weight="600" fill="#111827">6 companies</text>
 <text x="338" y="411" font-size="12" fill="#ffffff"></text>
-<text x="318" y="441" font-size="14" fill="#111827" text-anchor="end">Medicaid</text>
+<text x="318" y="441" font-size="14" fill="#111827" text-anchor="end">Target (TGT)</text>
 <rect x="330" y="429" width="440" height="16" rx="3" fill="#e5e7eb"/>
-<rect x="330" y="429" width="44.7" height="16" rx="3" fill="#0f766e"/>
+<rect x="330" y="429" width="48.9" height="16" rx="3" fill="#0f766e"/>
 <text x="780" y="441" font-size="14" font-weight="600" fill="#111827">6 companies</text>
 <text x="338" y="441" font-size="12" fill="#ffffff"></text>
-<text x="24" y="484" font-size="12" fill="#6b7280">Source: latest 10-K, 20-F or 40-F on SEC EDGAR, as filed. github.com/GerritPro/edgar-supply-chain · ryufin.com/supply-chain</text>
+<text x="24" y="484" font-size="12" fill="#6b7280">Source: latest 10-K, 20-F or 40-F on SEC EDGAR, checked against each filing. github.com/GerritPro/edgar-supply-chain · ryufin.com/supply-chain</text>
 </svg>

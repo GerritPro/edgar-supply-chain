@@ -8,10 +8,12 @@ US accounting rules make a company disclose any customer behind 10% or more of i
 
 ## What the October 2026 snapshot shows
 
-- **300 companies** get a quarter or more of their revenue from a single customer. **108** get half or more, and **45** get three quarters or more. In 54 of those 108 cases the filing does not say who the customer is.
-- **The U.S. government** is a major customer of 59 listed companies, from Lockheed Martin (71%) to SAIC (98%) and CACI (96%).
-- **Walmart** is a major customer of 41 listed companies: 26% of Clorox, 22% of Campbell's, 29% of Conagra, 85% of Symbotic.
-- **Apple** is 91% of Cirrus Logic's revenue, 62% of Duolingo's (App Store payments count as Apple), 52% of Life360's and 30% of Amkor's.
+Every customer at 10% or more was checked against the text of its filing for the [Ryufin customer concentration study](https://ryufin.com/research/customer-concentration-2026). 164 of the 1,236 disclosures came out wrong as extracted (a segment's share, gross sales before rebates, a prior year, a group of customers) and were removed or corrected; each one, with the reason, is in [`data/corrections-2026-10.csv`](data/corrections-2026-10.csv). The figures below and the charts apply them.
+
+- **643 companies** (21% of 3,049) have a customer behind 10% or more of revenue. **267** get a quarter or more from a single customer, **96** half or more, **45** three quarters or more. For 364 of the 643 the filing does not say who the largest customer is.
+- **The U.S. government** is a major customer of 54 listed companies, from Lockheed Martin (71%) to SAIC (98%) and Huntington Ingalls (99.9%).
+- **Walmart** is a major customer of 38 listed companies: 26% of Clorox, 22% of Campbell's, 29% of Conagra, 85% of Symbotic.
+- **Apple** is 91% of Cirrus Logic's revenue and 30% of Amkor's. App makers such as Duolingo and Life360 report the App Store's share too; the study leaves those out, because their users are the customers.
 - **NVIDIA** has two direct customers at 22% and 14% of revenue and names neither. Broadcom has one at 32%, Super Micro one at 28%.
 - **Intel** sells 19% of its revenue to Dell, 12% to Lenovo and 12% to HP. **Hershey** sells 27% through McLane.
 
@@ -27,6 +29,7 @@ All files are in [`data/`](data), built on 20 October 2026 from the latest annua
 | [`edges.csv`](data/edges.csv) | 322 | The listed-to-listed graph: supplier ticker, customer ticker, share |
 | [`reports.csv`](data/reports.csv) | 3,049 | Every annual report that was read, including the 2,138 that disclose no concentration |
 | [`customers.json`](data/customers.json) | 1,767 | Same rows as the CSV, as JSON |
+| [`corrections-2026-10.csv`](data/corrections-2026-10.csv) | 164 | Rows that a check against the filing removed or corrected, with the reason |
 
 Columns of `customers.csv`:
 

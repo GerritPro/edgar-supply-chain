@@ -12,95 +12,95 @@
 <rect x="330" y="129" width="440.0" height="16" rx="3" fill="#0f766e"/>
 <text x="780" y="141" font-size="14" font-weight="600" fill="#111827">100%</text>
 <text x="338" y="141" font-size="12" fill="#ffffff">AbbVie</text>
-<text x="318" y="171" font-size="14" fill="#111827" text-anchor="end">Science Applications International (SAIC)</text>
+<text x="318" y="171" font-size="14" fill="#111827" text-anchor="end">Huntington Ingalls Industries (HII)</text>
 <rect x="330" y="159" width="440" height="16" rx="3" fill="#e5e7eb"/>
-<rect x="330" y="159" width="431.2" height="16" rx="3" fill="#0f766e"/>
-<text x="780" y="171" font-size="14" font-weight="600" fill="#111827">98%</text>
+<rect x="330" y="159" width="439.6" height="16" rx="3" fill="#0f766e"/>
+<text x="780" y="171" font-size="14" font-weight="600" fill="#111827">99.9%</text>
 <text x="338" y="171" font-size="12" fill="#ffffff">U.S. government</text>
-<text x="318" y="201" font-size="14" fill="#111827" text-anchor="end">American Coastal Insurance (ACIC)</text>
+<text x="318" y="201" font-size="14" fill="#111827" text-anchor="end">Science Applications International (SAIC)</text>
 <rect x="330" y="189" width="440" height="16" rx="3" fill="#e5e7eb"/>
-<rect x="330" y="189" width="426.8" height="16" rx="3" fill="#0f766e"/>
-<text x="780" y="201" font-size="14" font-weight="600" fill="#111827">97%</text>
-<text x="338" y="201" font-size="12" fill="#ffffff">AmRisc</text>
-<text x="318" y="231" font-size="14" fill="#111827" text-anchor="end">Lakefront Biotherapeutics (LKFT)</text>
+<rect x="330" y="189" width="431.2" height="16" rx="3" fill="#0f766e"/>
+<text x="780" y="201" font-size="14" font-weight="600" fill="#111827">98%</text>
+<text x="338" y="201" font-size="12" fill="#ffffff">U.S. government</text>
+<text x="318" y="231" font-size="14" fill="#111827" text-anchor="end">American Coastal Insurance (ACIC)</text>
 <rect x="330" y="219" width="440" height="16" rx="3" fill="#e5e7eb"/>
 <rect x="330" y="219" width="426.8" height="16" rx="3" fill="#0f766e"/>
 <text x="780" y="231" font-size="14" font-weight="600" fill="#111827">97%</text>
-<text x="338" y="231" font-size="12" fill="#ffffff">Gilead Sciences</text>
-<text x="318" y="261" font-size="14" fill="#111827" text-anchor="end">Arcus Biosciences (RCUS)</text>
+<text x="338" y="231" font-size="12" fill="#ffffff">AmRisc</text>
+<text x="318" y="261" font-size="14" fill="#111827" text-anchor="end">Lakefront Biotherapeutics (LKFT)</text>
 <rect x="330" y="249" width="440" height="16" rx="3" fill="#e5e7eb"/>
 <rect x="330" y="249" width="426.8" height="16" rx="3" fill="#0f766e"/>
 <text x="780" y="261" font-size="14" font-weight="600" fill="#111827">97%</text>
 <text x="338" y="261" font-size="12" fill="#ffffff">Gilead Sciences</text>
-<text x="318" y="291" font-size="14" fill="#111827" text-anchor="end">CACI International (CACI)</text>
+<text x="318" y="291" font-size="14" fill="#111827" text-anchor="end">Arcus Biosciences (RCUS)</text>
 <rect x="330" y="279" width="440" height="16" rx="3" fill="#e5e7eb"/>
-<rect x="330" y="279" width="420.6" height="16" rx="3" fill="#0f766e"/>
-<text x="780" y="291" font-size="14" font-weight="600" fill="#111827">96%</text>
-<text x="338" y="291" font-size="12" fill="#ffffff">U.S. government</text>
-<text x="318" y="321" font-size="14" fill="#111827" text-anchor="end">Celldex Therapeutics (CLDX)</text>
+<rect x="330" y="279" width="426.8" height="16" rx="3" fill="#0f766e"/>
+<text x="780" y="291" font-size="14" font-weight="600" fill="#111827">97%</text>
+<text x="338" y="291" font-size="12" fill="#ffffff">Gilead Sciences</text>
+<text x="318" y="321" font-size="14" fill="#111827" text-anchor="end">V2X (VVX)</text>
 <rect x="330" y="309" width="440" height="16" rx="3" fill="#e5e7eb"/>
-<rect x="330" y="309" width="409.2" height="16" rx="3" fill="#0f766e"/>
-<text x="780" y="321" font-size="14" font-weight="600" fill="#111827">93%</text>
-<text x="338" y="321" font-size="12" fill="#ffffff">Rockefeller University</text>
-<text x="318" y="351" font-size="14" fill="#111827" text-anchor="end">Cirrus Logic (CRUS)</text>
+<rect x="330" y="309" width="422.4" height="16" rx="3" fill="#0f766e"/>
+<text x="780" y="321" font-size="14" font-weight="600" fill="#111827">96%</text>
+<text x="338" y="321" font-size="12" fill="#ffffff">U.S. government</text>
+<text x="318" y="351" font-size="14" fill="#111827" text-anchor="end">CACI International (CACI)</text>
 <rect x="330" y="339" width="440" height="16" rx="3" fill="#e5e7eb"/>
-<rect x="330" y="339" width="400.4" height="16" rx="3" fill="#0f766e"/>
-<text x="780" y="351" font-size="14" font-weight="600" fill="#111827">91%</text>
-<text x="338" y="351" font-size="12" fill="#ffffff">Apple</text>
-<text x="318" y="381" font-size="14" fill="#111827" text-anchor="end">Frequency Electronics (FEIM)</text>
+<rect x="330" y="339" width="420.6" height="16" rx="3" fill="#0f766e"/>
+<text x="780" y="351" font-size="14" font-weight="600" fill="#111827">95.6%</text>
+<text x="338" y="351" font-size="12" fill="#ffffff">U.S. government</text>
+<text x="318" y="381" font-size="14" fill="#111827" text-anchor="end">Celldex Therapeutics (CLDX)</text>
 <rect x="330" y="369" width="440" height="16" rx="3" fill="#e5e7eb"/>
-<rect x="330" y="369" width="400.4" height="16" rx="3" fill="#0f766e"/>
-<text x="780" y="381" font-size="14" font-weight="600" fill="#111827">91%</text>
-<text x="338" y="381" font-size="12" fill="#ffffff">U.S. government</text>
-<text x="318" y="411" font-size="14" fill="#111827" text-anchor="end">Telos (TLS)</text>
+<rect x="330" y="369" width="409.2" height="16" rx="3" fill="#0f766e"/>
+<text x="780" y="381" font-size="14" font-weight="600" fill="#111827">93%</text>
+<text x="338" y="381" font-size="12" fill="#ffffff">Rockefeller University</text>
+<text x="318" y="411" font-size="14" fill="#111827" text-anchor="end">Cirrus Logic (CRUS)</text>
 <rect x="330" y="399" width="440" height="16" rx="3" fill="#e5e7eb"/>
 <rect x="330" y="399" width="400.4" height="16" rx="3" fill="#0f766e"/>
 <text x="780" y="411" font-size="14" font-weight="600" fill="#111827">91%</text>
-<text x="338" y="411" font-size="12" fill="#ffffff">U.S. government</text>
-<text x="318" y="441" font-size="14" fill="#111827" text-anchor="end">BigBear.ai (BBAI)</text>
+<text x="338" y="411" font-size="12" fill="#ffffff">Apple</text>
+<text x="318" y="441" font-size="14" fill="#111827" text-anchor="end">Frequency Electronics (FEIM)</text>
 <rect x="330" y="429" width="440" height="16" rx="3" fill="#e5e7eb"/>
-<rect x="330" y="429" width="395.3" height="16" rx="3" fill="#0f766e"/>
-<text x="780" y="441" font-size="14" font-weight="600" fill="#111827">90%</text>
+<rect x="330" y="429" width="400.4" height="16" rx="3" fill="#0f766e"/>
+<text x="780" y="441" font-size="14" font-weight="600" fill="#111827">91%</text>
 <text x="338" y="441" font-size="12" fill="#ffffff">U.S. government</text>
-<text x="318" y="471" font-size="14" fill="#111827" text-anchor="end">Grand Canyon Education (LOPE)</text>
+<text x="318" y="471" font-size="14" fill="#111827" text-anchor="end">Telos (TLS)</text>
 <rect x="330" y="459" width="440" height="16" rx="3" fill="#e5e7eb"/>
-<rect x="330" y="459" width="393.8" height="16" rx="3" fill="#0f766e"/>
-<text x="780" y="471" font-size="14" font-weight="600" fill="#111827">90%</text>
-<text x="338" y="471" font-size="12" fill="#ffffff">Grand Canyon University</text>
-<text x="318" y="501" font-size="14" fill="#111827" text-anchor="end">Easterly Government Properties (DEA)</text>
+<rect x="330" y="459" width="400.4" height="16" rx="3" fill="#0f766e"/>
+<text x="780" y="471" font-size="14" font-weight="600" fill="#111827">91%</text>
+<text x="338" y="471" font-size="12" fill="#ffffff">U.S. government</text>
+<text x="318" y="501" font-size="14" fill="#111827" text-anchor="end">BigBear.ai (BBAI)</text>
 <rect x="330" y="489" width="440" height="16" rx="3" fill="#e5e7eb"/>
-<rect x="330" y="489" width="385.4" height="16" rx="3" fill="#0f766e"/>
-<text x="780" y="501" font-size="14" font-weight="600" fill="#111827">88%</text>
+<rect x="330" y="489" width="395.3" height="16" rx="3" fill="#0f766e"/>
+<text x="780" y="501" font-size="14" font-weight="600" fill="#111827">89.8%</text>
 <text x="338" y="501" font-size="12" fill="#ffffff">U.S. government</text>
-<text x="318" y="531" font-size="14" fill="#111827" text-anchor="end">Leidos (LDOS)</text>
+<text x="318" y="531" font-size="14" fill="#111827" text-anchor="end">Grand Canyon Education (LOPE)</text>
 <rect x="330" y="519" width="440" height="16" rx="3" fill="#e5e7eb"/>
-<rect x="330" y="519" width="382.8" height="16" rx="3" fill="#0f766e"/>
-<text x="780" y="531" font-size="14" font-weight="600" fill="#111827">87%</text>
-<text x="338" y="531" font-size="12" fill="#ffffff">U.S. government</text>
-<text x="318" y="561" font-size="14" fill="#111827" text-anchor="end">Voyager Technologies (VOYG)</text>
+<rect x="330" y="519" width="393.8" height="16" rx="3" fill="#0f766e"/>
+<text x="780" y="531" font-size="14" font-weight="600" fill="#111827">89.5%</text>
+<text x="338" y="531" font-size="12" fill="#ffffff">Grand Canyon University</text>
+<text x="318" y="561" font-size="14" fill="#111827" text-anchor="end">Easterly Government Properties (DEA)</text>
 <rect x="330" y="549" width="440" height="16" rx="3" fill="#e5e7eb"/>
-<rect x="330" y="549" width="378.6" height="16" rx="3" fill="#0f766e"/>
-<text x="780" y="561" font-size="14" font-weight="600" fill="#111827">86%</text>
+<rect x="330" y="549" width="385.4" height="16" rx="3" fill="#0f766e"/>
+<text x="780" y="561" font-size="14" font-weight="600" fill="#111827">87.6%</text>
 <text x="338" y="561" font-size="12" fill="#ffffff">U.S. government</text>
-<text x="318" y="591" font-size="14" fill="#111827" text-anchor="end">AeroVironment (AVAV)</text>
+<text x="318" y="591" font-size="14" fill="#111827" text-anchor="end">Leidos (LDOS)</text>
 <rect x="330" y="579" width="440" height="16" rx="3" fill="#e5e7eb"/>
-<rect x="330" y="579" width="375.8" height="16" rx="3" fill="#0f766e"/>
-<text x="780" y="591" font-size="14" font-weight="600" fill="#111827">85%</text>
+<rect x="330" y="579" width="382.8" height="16" rx="3" fill="#0f766e"/>
+<text x="780" y="591" font-size="14" font-weight="600" fill="#111827">87%</text>
 <text x="338" y="591" font-size="12" fill="#ffffff">U.S. government</text>
-<text x="318" y="621" font-size="14" fill="#111827" text-anchor="end">Symbotic (SYM)</text>
+<text x="318" y="621" font-size="14" fill="#111827" text-anchor="end">Voyager Technologies (VOYG)</text>
 <rect x="330" y="609" width="440" height="16" rx="3" fill="#e5e7eb"/>
-<rect x="330" y="609" width="374.0" height="16" rx="3" fill="#0f766e"/>
-<text x="780" y="621" font-size="14" font-weight="600" fill="#111827">85%</text>
-<text x="338" y="621" font-size="12" fill="#ffffff">Walmart</text>
-<text x="318" y="651" font-size="14" fill="#111827" text-anchor="end">Arrowhead Pharmaceuticals (ARWR)</text>
+<rect x="330" y="609" width="378.6" height="16" rx="3" fill="#0f766e"/>
+<text x="780" y="621" font-size="14" font-weight="600" fill="#111827">86.1%</text>
+<text x="338" y="621" font-size="12" fill="#ffffff">U.S. government</text>
+<text x="318" y="651" font-size="14" fill="#111827" text-anchor="end">AeroVironment (AVAV)</text>
 <rect x="330" y="639" width="440" height="16" rx="3" fill="#e5e7eb"/>
-<rect x="330" y="639" width="369.6" height="16" rx="3" fill="#0f766e"/>
-<text x="780" y="651" font-size="14" font-weight="600" fill="#111827">84%</text>
-<text x="338" y="651" font-size="12" fill="#ffffff">Sarepta Therapeutics</text>
-<text x="318" y="681" font-size="14" fill="#111827" text-anchor="end">Northrop Grumman (NOC)</text>
+<rect x="330" y="639" width="375.8" height="16" rx="3" fill="#0f766e"/>
+<text x="780" y="651" font-size="14" font-weight="600" fill="#111827">85.4%</text>
+<text x="338" y="651" font-size="12" fill="#ffffff">U.S. government</text>
+<text x="318" y="681" font-size="14" fill="#111827" text-anchor="end">Symbotic (SYM)</text>
 <rect x="330" y="669" width="440" height="16" rx="3" fill="#e5e7eb"/>
-<rect x="330" y="669" width="369.0" height="16" rx="3" fill="#0f766e"/>
-<text x="780" y="681" font-size="14" font-weight="600" fill="#111827">84%</text>
-<text x="338" y="681" font-size="12" fill="#ffffff">U.S. government</text>
-<text x="24" y="724" font-size="12" fill="#6b7280">Source: latest 10-K, 20-F or 40-F on SEC EDGAR, as filed. github.com/GerritPro/edgar-supply-chain · ryufin.com/supply-chain</text>
+<rect x="330" y="669" width="374.0" height="16" rx="3" fill="#0f766e"/>
+<text x="780" y="681" font-size="14" font-weight="600" fill="#111827">85%</text>
+<text x="338" y="681" font-size="12" fill="#ffffff">Walmart</text>
+<text x="24" y="724" font-size="12" fill="#6b7280">Source: latest 10-K, 20-F or 40-F on SEC EDGAR, checked against each filing. github.com/GerritPro/edgar-supply-chain · ryufin.com/supply-chain</text>
 </svg>

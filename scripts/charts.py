@@ -28,8 +28,34 @@ def short(name: str) -> str:
 
 
 def load() -> list[dict]:
+    """The rows as extracted, with the hand-checked corrections applied
+    (data/corrections-2026-10.csv: removed rows go, corrected ones take the new share)."""
     with open(ROOT / "data" / "customers.csv", encoding="utf-8") as fh:
-        return list(csv.DictReader(fh))
+        rows = list(csv.DictReader(fh))
+    path = ROOT / "data" / "corrections-2026-10.csv"
+    if not path.exists():
+        return rows
+    with open(path, encoding="utf-8") as fh:
+        fixes = {(c["reporter"], c["counterparty"], c["share_extracted"]): c for c in csv.DictReader(fh)}
+    out = []
+    for r in rows:
+        c = fixes.get((r["reporter"], r["counterparty"], r["share"]))
+        if c and c["action"] == "removed":
+            continue
+        if c and c["action"] == "corrected":
+            r = {**r, "share": c["share_corrected"], "counterparty": c["counterparty_corrected"] or r["counterparty"]}
+        out.append(r)
+    return out
+
+
+# Agencies of the federal government count as one customer, as ASC 280 has it.
+FEDERAL = {"U.S. government", "Department of War", "Department of War and U.S. Intelligence Community",
+           "DoW and U.S. Intelligence Community", "Department of Health and Human Services"}
+
+
+def pct(v: float) -> str:
+    """0.999 -> '99.9%', 0.91 -> '91%': rounding never turns a share into 100%."""
+    return f"{v * 100:.1f}".rstrip("0").rstrip(".") + "%"
 
 
 def bars(path: Path, title: str, subtitle: str, items: list[tuple[str, str, float, str]], scale_max: float) -> None:
@@ -52,7 +78,7 @@ def bars(path: Path, title: str, subtitle: str, items: list[tuple[str, str, floa
                 f'{escape(vt)}</text>',
                 f'<text x="{left + 8}" y="{y + 15}" font-size="12" fill="#ffffff">{escape(b)}</text>']
     out.append(f'<text x="24" y="{h - 16}" font-size="12" fill="{MUTED}">Source: latest 10-K, 20-F or 40-F on SEC '
-               f'EDGAR, as filed. github.com/GerritPro/edgar-supply-chain · ryufin.com/supply-chain</text>')
+               f'EDGAR, checked against each filing. github.com/GerritPro/edgar-supply-chain · ryufin.com/supply-chain</text>')
     out.append("</svg>")
     path.write_text("\n".join(out) + "\n", encoding="utf-8")
 
@@ -60,7 +86,7 @@ def bars(path: Path, title: str, subtitle: str, items: list[tuple[str, str, floa
 def main() -> None:
     rows = load()
     named = [r for r in rows if r["side"] == "customer" and r["basis"] == "revenue"
-             and r["kind"] in ("listed", "named", "government")]
+             and r["kind"] in ("listed", "named", "government") and float(r["share"]) >= 0.10]
     best: dict[str, dict] = {}
     for r in named:
         if r["reporter"] not in best or float(r["share"]) > float(best[r["reporter"]]["share"]):
@@ -70,12 +96,16 @@ def main() -> None:
          "One customer, most of the revenue",
          "US-listed companies whose largest named customer buys the biggest share of what they sell",
          [(f'{short(r["reporter_name"])} ({r["reporter"]})', short(r["counterparty"]), float(r["share"]),
-           f'{float(r["share"]) * 100:.0f}%') for r in top], 1.0)
+           pct(float(r["share"]))) for r in top], 1.0)
 
     suppliers: dict[str, set[str]] = defaultdict(set)
     label: dict[str, str] = {}
     for r in named:
-        key = r["counterparty_ticker"] or r["counterparty"]
+        if r["kind"] == "government" and r["counterparty"] in FEDERAL:
+            r = {**r, "counterparty": "U.S. government"}
+        elif r["kind"] == "government" and r["counterparty"] not in ("Medicare", "Medicare Part D"):
+            continue
+        key = r["counterparty_ticker"] or ("Medicare" if r["counterparty"].startswith("Medicare") else r["counterparty"])
         suppliers[key].add(r["reporter"])
         label.setdefault(key, short(r["counterparty"]) + (f' ({r["counterparty_ticker"]})' if r["counterparty_ticker"] else ""))
     hubs = sorted(suppliers, key=lambda k: -len(suppliers[k]))[:12]
