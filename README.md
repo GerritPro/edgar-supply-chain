@@ -120,7 +120,7 @@ The parser has been run against every annual report in the snapshot and audited 
 
 ## Browse it
 
-The same data, linked both ways and refreshed every night, is on [Ryufin](https://ryufin.com/supply-chain): each company's customers on its page (for example [Cirrus Logic](https://ryufin.com/stock/CRUS/business)) and each big buyer's suppliers ([Apple](https://ryufin.com/suppliers/AAPL), [Walmart](https://ryufin.com/suppliers/WMT)). AI assistants can query it through Ryufin's free MCP server at `https://ryufin.com/mcp` ([setup](https://ryufin.com/developers)).
+The same data, linked both ways and refreshed every night, is on [Ryufin](https://ryufin.com/supply-chain): each company's customers on its page (for example [Cirrus Logic](https://ryufin.com/stock/CRUS/business)) and each big buyer's suppliers ([Apple](https://ryufin.com/suppliers/aapl), [Walmart](https://ryufin.com/suppliers/wmt)). AI assistants can query it through Ryufin's free MCP server at `https://ryufin.com/mcp` ([setup](https://ryufin.com/developers)).
 
 ## Tests
 
