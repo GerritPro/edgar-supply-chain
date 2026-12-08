@@ -61,10 +61,47 @@ df[(df.kind != "group") & (df.side == "customer") & (df.share >= 0.5)]
 
 ## Vintages and point in time
 
-- **One snapshot, one report per company.** The files hold what each company's latest annual report said when the snapshot was built on 20 October 2026. Those reports were filed between 25 February 2025 and 16 October 2026 (`reports.csv` lists all 3,049 with their dates).
-- **Every row is dated.** `filed` is the day the report reached EDGAR, so the day the relationship became public; `period_end` is the fiscal year it describes; `accession` names the exact filing. In a backtest, treat a row as known from `filed`, not from `period_end`.
+- **The snapshot: one report per company.** `customers.csv` holds what each company's latest annual report said when the snapshot was built on 20 October 2026. Those reports were filed between 25 February 2025 and 16 October 2026 (`reports.csv` lists all 3,049 with their dates).
+- **Every row is dated.** `filed` is the day the report reached EDGAR, so the day the relationship became public; `period_end` is the fiscal year end it describes; `accession` names the exact filing. In a backtest, treat a row as known from `filed`, not from `period_end`. (`fiscal_year` is the company's own name for the year and can lag by one for years ending January to March; use `period_end` as the time axis.)
 - **Corrections are dated too.** `corrections-2026-10.csv` lists every change made after extraction, with the reason, so the raw extraction can be rebuilt.
-- **Earlier relationships are not in this snapshot.** The extractor reads any 10-K, 20-F or 40-F (XBRL exists from 2009 for the largest filers and from 2011 for all), so a point-in-time panel over earlier annual reports can be built with the same code. It is not built yet.
+- **The history: every annual report since 2009.** [`data/history/`](data/history) is a point-in-time panel built from the SEC's [Financial Statement and Notes data sets](https://www.sec.gov/data-research/sec-markets-data/financial-statement-notes-data-sets), see below.
+
+## The history panel
+
+| File | Rows | What it holds |
+| --- | ---: | --- |
+| [`history/customers_panel.csv`](data/history/customers_panel.csv) | 38,577 | One row per disclosed customer, customer group or supplier in every 10-K, 20-F and 40-F filed from 2009 to November 2026; same columns as `customers.csv` plus `audited` |
+| [`history/reports_panel.csv`](data/history/reports_panel.csv) | 105,987 | Every annual report that was read, with its filing date and number of rows; a report with 0 rows disclosed no concentration that could be read |
+
+Rows by filing year: 2012: 911, 2013: 1,511, 2014: 2,175, then 2,357 to 2,475 a year to 2021 and 3,032 to 3,790 a year since 2022 (2009 to 2011 have few, because notes were tagged in detail only from 2011 or 2012 on). 4,471 reporting companies, 5,892 rows where both sides are US-listed.
+
+How it is built and what that means for using it:
+
+- **Same rules, every year.** The notes data sets carry every XBRL fact of every filing, with its dimensions, the members' labels and the notes' text blocks. `edgar_supply_chain.history` reads them into the same shape as one report's XBRL instance and runs the same parser as the snapshot, so a "Customer A" or a U.S. government line is read the same way in 2014 as in 2026.
+- **No survivorship bias.** The panel covers every company that filed an annual report, including those since delisted, merged or bankrupt (36% of the rows). `reporter` is the company's ticker today, empty when it has none; `reporter_cik` and `reporter_name` identify it either way. A counterparty is matched to today's ticker list, so a customer that no longer exists keeps its name and no ticker.
+- **Point in time.** Join on `filed <= t`. A relationship appears in the panel the day the report that discloses it was filed, and its share is the one stated for that report's fiscal year (prior-year comparatives in the same report are not used).
+- **Hand-checked where the snapshot is.** For the 3,049 reports in the October 2026 snapshot (same accession), the panel carries the snapshot's checked rows, marked `audited=yes`. Every other row is machine output.
+- **Checked against the snapshot.** On the 1,564 reports filed in February 2026, the history builder and the hand-checked snapshot agree on 677 of 695 tagged rows (97%). It finds 71 of the 218 rows the snapshot read from sentences: the rest sit in Item 1 or Item 7 of the report, which the notes data sets do not contain (mostly "our ten largest customers" sums). So the history has fewer text rows than the snapshot would, and more unnamed customers where only the report's prose names them.
+- **Known noise.** A few labels are not customers (a market, a program or a segment the filer tagged on the customer axis, for example "Infrastructure and Manufacturing Market", 5 rows). They are few, but filter on `kind` and check `evidence` before relying on a single row.
+
+Rebuild it (about 40 GB of downloads, read one archive at a time; a few hours):
+
+```bash
+edgar-supply-chain history --since 2009 --snapshot data/ --out data/history/
+```
+
+```python
+import pandas as pd
+
+url = "https://raw.githubusercontent.com/GerritPro/edgar-supply-chain/main/data/history/customers_panel.csv"
+p = pd.read_csv(url, dtype={"reporter_cik": str}, parse_dates=["filed", "period_end"])
+
+# Cirrus Logic's dependence on Apple, as it was known at each filing date
+p[(p.reporter == "CRUS") & (p.counterparty_ticker == "AAPL")][["filed", "period_end", "share"]]
+
+# Everything known about Walmart's suppliers on 1 January 2018
+p[(p.counterparty_ticker == "WMT") & (p.filed <= "2018-01-01")].sort_values("filed").groupby("reporter_cik").tail(1)
+```
 
 ## Run it yourself
 

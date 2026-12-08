@@ -1068,7 +1068,13 @@ def _subject_entities(subj: str, resolver: Resolver, self_tickers: set[str]) -> 
 
 
 def extract(raw: bytes, label_raw_fn, resolver: Resolver, self_tickers: set[str]) -> dict:
-    inst = parse_instance(raw)
+    return extract_parsed(parse_instance(raw), label_raw_fn, resolver, self_tickers)
+
+
+def extract_parsed(inst: dict, label_raw_fn, resolver: Resolver, self_tickers: set[str]) -> dict:
+    """extract() on an instance already read into parse_instance()'s shape:
+    the history builder feeds it the SEC's notes data sets instead of one
+    filing's XML, so the same rules apply to every year."""
     dei = inst["dei"]
     period_end = dei.get("DocumentPeriodEndDate")
     try:

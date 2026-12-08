@@ -3,6 +3,7 @@
     edgar-supply-chain show CRUS NVDA LMT
     edgar-supply-chain build --file tickers.txt --out data/
     edgar-supply-chain build --all --limit 500 --out data/
+    edgar-supply-chain history --since 2009 --snapshot data/ --out data/history/
 """
 from __future__ import annotations
 
@@ -74,8 +75,15 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--limit", type=int, default=0)
     b.add_argument("--out", default="out")
     b.add_argument("--workers", type=int, default=4)
+    h = sub.add_parser("history", help="point-in-time panel of every annual report since 2009 (SEC notes data sets)")
+    h.add_argument("--since", type=int, default=2009, help="first filing year (default 2009)")
+    h.add_argument("--out", default="out/history")
+    h.add_argument("--snapshot", default=None,
+                   help="a snapshot folder (customers.csv, reports.csv) whose hand-checked rows replace the same reports")
+    h.add_argument("--records", default=None,
+                   help="build the panel from existing <archive>.jsonl files in this folder, no download")
     a = ap.parse_args(argv)
-    logging.basicConfig(level=logging.INFO if a.verbose or a.cmd == "build" else logging.WARNING,
+    logging.basicConfig(level=logging.INFO if a.verbose or a.cmd in ("build", "history") else logging.WARNING,
                         format="%(levelname)s %(message)s")
     try:
         session = fetch.Session(fetch.Client(a.user_agent) if a.user_agent else None, a.cache)
@@ -84,6 +92,20 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     if a.cmd == "show":
         show(session, a.tickers)
+        return 0
+    if a.cmd == "history":
+        from pathlib import Path
+
+        from . import history
+
+        if a.records:
+            files = sorted(Path(a.records).glob("*.jsonl"))
+        else:
+            names = history.Names(session.tickers)
+            files = history.build_records(session.client, session.resolver, names, Path(a.cache), a.since)
+        stats = history.write_panel(files, a.out, session.resolver.names, a.snapshot, a.since)
+        print(f"{stats['reports']} annual reports, {stats['rows']} rows "
+              f"({stats['audited_reports']} reports from the hand-checked snapshot) -> {a.out}")
         return 0
     tickers = list(a.tickers)
     if a.file:

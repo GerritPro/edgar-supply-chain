@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "edgar-supply-chain"
-version = "1.0.0"
+version = "1.1.0"
 description = "Major customers and their share of revenue for US public companies, extracted from SEC 10-K filings (XBRL and text)."
 readme = "README.md"
 requires-python = ">=3.10"
