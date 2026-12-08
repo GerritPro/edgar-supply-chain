@@ -59,6 +59,13 @@ df[(df.counterparty_ticker == "WMT") & (df.side == "customer")].sort_values("sha
 df[(df.kind != "group") & (df.side == "customer") & (df.share >= 0.5)]
 ```
 
+## Vintages and point in time
+
+- **One snapshot, one report per company.** The files hold what each company's latest annual report said when the snapshot was built on 20 October 2026. Those reports were filed between 25 February 2025 and 16 October 2026 (`reports.csv` lists all 3,049 with their dates).
+- **Every row is dated.** `filed` is the day the report reached EDGAR, so the day the relationship became public; `period_end` is the fiscal year it describes; `accession` names the exact filing. In a backtest, treat a row as known from `filed`, not from `period_end`.
+- **Corrections are dated too.** `corrections-2026-10.csv` lists every change made after extraction, with the reason, so the raw extraction can be rebuilt.
+- **Earlier relationships are not in this snapshot.** The extractor reads any 10-K, 20-F or 40-F (XBRL exists from 2009 for the largest filers and from 2011 for all), so a point-in-time panel over earlier annual reports can be built with the same code. It is not built yet.
+
 ## Run it yourself
 
 The extractor needs Python 3.10+ and nothing but `requests`. The SEC asks every automated client to identify itself, so set a User-Agent with your contact address first.
